@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Energy Black: bebida energética con la dosis exacta de cafeína para activar tu mente y mantenerte imparable.">
+<title>Energy Black | Potencia pura</title>
+<style>
+  /* ============================================================
+     VARIABLES Y RESET
+     ============================================================ */
+  :root {
+    --bg: #000;
+    --panel: #0c0c0c;
+    --line: rgba(255, 255, 255, 0.18);
+    --text: #fff;
+    --muted: rgba(255, 255, 255, 0.72);
+    --accent: #00d4ff;
+    --radius: 12px;
+    --radius-full: 9999px;
+    --max-width: 1100px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    display: block;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* ============================================================
+     UTILIDADES Y LAYOUT
+     ============================================================ */
+  .container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .section {
+    padding: 80px 20px;
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .grid {
+    display: grid;
+    gap: 20px;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ============================================================
+     BOTÓN METÁLICO
+     ============================================================ */
+  .metal-bg {
+    background:
+      radial-gradient(circle at bottom left, #000, transparent),
+      radial-gradient(circle at bottom right, #302f2f, #302f2f),
+      radial-gradient(circle at top right, #302f2f, #fff),
+      radial-gradient(circle at top left, #fff 20%, #fff 70%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.99);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+    cursor: pointer;
+    background: var(--metal, inherit);
+    border: 1px solid #fff;
+    border-top-color: gray;
+    border-left-color: gray;
+    border-radius: var(--radius-full);
+    padding: 12px 26px;
+    text-shadow: 0 0 10px #000;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, filter 0.2s;
+    animation: neonBorder 1.2s ease-in-out infinite alternate;
+  }
+
+  .btn:hover {
+    filter: brightness(0.8);
+    transform: translateY(-2px);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    top: -150%;
+    left: -150%;
+    width: 50%;
+    height: 400%;
+    background: linear-gradient(90deg, transparent, #fff, transparent);
+    transform: rotate(35deg);
+    animation: glint 3s infinite ease-in-out;
+    pointer-events: none;
+  }
+
+  .btn.ghost {
+    background: transparent;
+    border-color: var(--line);
+    animation: none;
+  }
+
+  .btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    animation: none;
+  }
+
+  @keyframes glint {
+    0% { top: -150%; left: -150%; }
+    30%, 100% { top: 150%; left: 200%; }
+  }
+
+  @keyframes neonBorder {
+    0% { box-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 40px #fff; }
+    100% { box-shadow: 0 0 15px #000, 0 0 30px #000, 0 0 60px #000; }
+  }
+
+  /* ============================================================
+     ANUNCIO SUPERIOR
+     ============================================================ */
+  .anuncio {
+    background: #fff;
+    color: #000;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 8px 10px;
+  }
+
+  /* ============================================================
+     HEADER Y NAVEGACIÓN
+     ============================================================ */
+  header {
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    padding: 0 15px;
+  }
+
+  .nav {
+    max-width: var(--max-width);
+    margin: 10px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 20px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
+    animation: neonBorder 1.5s ease-in-out infinite alternate;
+  }
+
+  .logo {
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .nav-list {
+    list-style: none;
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 6px 14px;
+    align-items: center;
+    background: linear-gradient(to top, white, gray, black);
+    border-radius: 30px;
+  }
+
+  .nav-item {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    background:
+      radial-gradient(circle at bottom left, black, transparent),
+      radial-gradient(circle at bottom right, #302f2f, #302f2f),
+      radial-gradient(circle at top right, #302f2f, #fff),
+      radial-gradient(circle at top left, #fff 20%, #fff 70%);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.995);
+    text-align: center;
+    margin: 0 4px;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+    text-shadow: 0 0 10px black;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-item::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 20% 20%, transparent 0%, transparent 30%, transparent 70%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .nav-item::after {
+    content: '';
+    position: absolute;
+    top: -150%;
+    left: -150%;
+    width: 50%;
+    height: 400%;
+    background: linear-gradient(90deg, transparent, white, transparent);
+    transform: rotate(35deg);
+    animation: sunGlintNav 3s infinite ease-in-out;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  @keyframes sunGlintNav {
+    0% { top: -150%; left: -150%; }
+    30%, 100% { top: 150%; left: 200%; }
+  }
+
+  .nav-item:hover {
+    filter: brightness(0.8);
+    box-shadow: 0 0 12px rgb(0, 0, 0), 0 0 15px rgb(0, 0, 0);
+  }
+
+  .nav-link,
+  .nav-select,
+  .nav-item .btn {
+    display: block;
+    font-size: 1.05rem;
+    font-family: inherit;
+    color: #fff;
+    cursor: pointer;
+    padding: 6px 12px;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    animation: none;
+    text-shadow: 0 0 10px black;
+    position: relative;
+    z-index: 3;
+  }
+
+  .nav-item .btn::after {
+    display: none;
+  }
+
+  .nav-select option {
+    background: #111;
+    color: #fff;
+  }
+
+  .cart-btn {
+    position: relative;
+    padding: 8px 16px;
+  }
+
+  .cart-count {
+    background: #fff;
+    color: #000;
+    border-radius: 50%;
+    min-width: 22px;
+    height: 22px;
+    display: inline-grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+  }
+
+  .burger {
+    display: none;
+    background: none;
+    border: 1px solid var(--line);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 6px 12px;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 60px 20px 40px;
+  }
+
+  .hero-video {
+    border-radius: 30px;
+    overflow: hidden;
+    background: #000;
+    mix-blend-mode: lighten;
+  }
+
+  .hero-video video {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 3rem);
+    font-weight: 800;
+    display: inline-block;
+    margin: 0 0 15px;
+    line-height: 1.1;
+    background: linear-gradient(125deg, #000 40%, #fff 50%, #000 60%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 6px rgba(254, 254, 254, 0.8)) drop-shadow(0 0 18px #fff);
+    animation: sunGlintText 2s infinite ease-in-out;
+  }
+
+  @keyframes sunGlintText {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+
+  .hero p.lead {
+    color: var(--muted);
+    font-size: 1.1rem;
+    animation: neontext 2s infinite ease-in-out alternate;
+  }
+
+  @keyframes neontext {
+    0% { text-shadow: 0 0 5px #fff, 0 0 20px #000; }
+    100% { text-shadow: 0 0 10px #000, 0 0 25px #fff; }
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+  }
+
+  .fundadores {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .fundadores strong {
+    color: #fff;
+  }
+
+  /* ============================================================
+     MARQUESINA
+     ============================================================ */
+  .marquee {
+    overflow: hidden;
+    border-block: 1px solid var(--line);
+    padding: 14px 0;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .marquee div {
+    display: flex;
+    gap: 50px;
+    width: max-content;
+    animation: scroll 22s linear infinite;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--muted);
+  }
+
+  @keyframes scroll {
+    to { transform: translateX(-50%); }
+  }
+
+  /* ============================================================
+     BENEFICIOS
+     ============================================================ */
+  .beneficios-grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 28px 22px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.15);
+  }
+
+  .card .ico {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+  }
+
+  .card h3 {
+    margin: 6px 0;
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  /* ============================================================
+     PRODUCTOS
+     ============================================================ */
+  .filtros {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+
+  .filtros button {
+    background: transparent;
+    color: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+    padding: 8px 18px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+  }
+
+  .filtros button.activo,
+  .filtros button:hover {
+    background: #fff;
+    color: #000;
+  }
+
+  .productos-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 280px));
+    justify-content: center;
+    gap: 35px;
+  }
+
+  .product-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--panel);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.99);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-top-color: rgba(255, 255, 255, 0.6);
+    border-left-color: rgba(255, 255, 255, 0.6);
+    border-radius: 44px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+    text-shadow: 0 0 10px #000;
+    transition: transform 0.3s;
+  }
+
+  .product-card:hover {
+    transform: translateY(-8px) rotate(-0.5deg);
+  }
+
+  .product-card img {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+    background: #111;
+  }
+
+  .product-card h3 {
+    margin: 0;
+    font-size: 1.4rem;
+  }
+
+  .product-card .desc {
+    margin: 0;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .precio {
+    font-size: 1.4rem;
+    font-weight: bold;
+  }
+
+  .badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #fff;
+    color: #000;
+    font-size: 0.7rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-shadow: none;
+  }
+
+  .qty {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .qty button {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: rgba(0, 0, 0, 0.4);
+    color: #fff;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  /* ============================================================
+     OFERTA / CUENTA REGRESIVA
+     ============================================================ */
+  .oferta {
+    text-align: center;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 36px;
+    animation: neonBorder 2s ease-in-out infinite alternate;
+    padding: 50px 20px;
+  }
+
+  .timer {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 20px 0;
+  }
+
+  .timer div {
+    background: #000;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 12px 16px;
+    min-width: 74px;
+  }
+
+  .timer b {
+    display: block;
+    font-size: 1.8rem;
+  }
+
+  .timer span {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ============================================================
+     FAQ
+     ============================================================ */
+  details {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 16px 22px;
+    margin-bottom: 12px;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  details p {
+    color: var(--muted);
+    margin: 10px 0 0;
+  }
+
+  /* ============================================================
+     NEWSLETTER
+     ============================================================ */
+  .news {
+    text-align: center;
+  }
+
+  .news form {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 15px;
+  }
+
+  .news input {
+    background: #111;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+    color: #fff;
+    padding: 12px 20px;
+    min-width: 260px;
+    font-family: inherit;
+  }
+
+  .msg {
+    min-height: 1.4em;
+    margin-top: 10px;
+    color: var(--accent);
+  }
+
+  /* ============================================================
+     CARRITO (PANEL LATERAL)
+     ============================================================ */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s;
+    z-index: 90;
+  }
+
+  .overlay.on {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: min(420px, 100%);
+    background: #0a0a0a;
+    border-left: 1px solid var(--line);
+    transform: translateX(100%);
+    transition: transform 0.35s;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .drawer.on {
+    transform: none;
+  }
+
+  .drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .drawer-head h3 {
+    margin: 0;
+  }
+
+  .drawer-head button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+  }
+
+  .drawer-body {
+    flex: 1;
+    overflow: auto;
+    min-height: 0;
+    margin: 15px 0;
+  }
+
+  #items {
+    overflow: visible;
+  }
+
+  .item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .item small {
+    color: var(--muted);
+  }
+
+  .item .rm {
+    background: none;
+    border: none;
+    color: #ff6b6b;
+    cursor: pointer;
+  }
+
+  .total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+
+  .vacio {
+    color: var(--muted);
+    text-align: center;
+    margin-top: 40px;
+  }
+
+  /* ============================================================
+     PAGO (DENTRO DEL CARRITO)
+     ============================================================ */
+  #pago {
+    border-top: 1px solid var(--line);
+    padding: 6px 2px 14px;
+  }
+
+  #pago label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  #pago input,
+  #pago select {
+    width: 100%;
+    margin-top: 4px;
+    background: #111;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: #fff;
+    padding: 10px 12px;
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  #pago input:focus-visible {
+    outline: 2px solid var(--accent);
+  }
+
+  #codigoMsg,
+  #cambioMsg {
+    font-size: 0.82rem;
+    color: var(--accent);
+    min-height: 1.3em;
+    margin-top: 4px;
+  }
+
+  .resumen {
+    margin-top: 14px;
+    font-size: 0.9rem;
+  }
+
+  .resumen div {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  #btnPagar {
+    width: 100%;
+    margin-top: 14px;
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  footer {
+    border-top: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.04);
+    padding: 40px 20px 20px;
+    text-align: center;
+  }
+
+  .footer-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    text-align: left;
+  }
+
+  footer h4 {
+    margin: 0 0 10px;
+    font-size: 1.2rem;
+  }
+
+  footer p {
+    margin: 4px 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .redes {
+    display: flex;
+    gap: 18px;
+    font-size: 1.8rem;
+    margin-top: 12px;
+  }
+
+  .redes a {
+    transition: 0.3s;
+  }
+
+  .redes a:hover {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 10px var(--accent));
+  }
+
+  .copy {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 30px;
+    padding-top: 15px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.85rem;
+  }
+
+  /* ============================================================
+     WHATSAPP Y TOAST
+     ============================================================ */
+  .wa {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 60;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25d366;
+    display: grid;
+    place-items: center;
+    font-size: 1.7rem;
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.5);
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translate(-50%, 30px);
+    background: #fff;
+    color: #000;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-weight: bold;
+    opacity: 0;
+    transition: 0.3s;
+    z-index: 120;
+  }
+
+  .toast.on {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  /* ============================================================
+     ANIMACIÓN SCROLL
+     ============================================================ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ============================================================
+     FACTURA (MODAL)
+     ============================================================ */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: rgba(0, 0, 0, 0.85);
+    overflow: auto;
+    padding: 20px 12px;
+  }
+
+  .factura {
+    background: #fff;
+    color: #111;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 28px;
+    font-family: Calibri, Carlito, Arial, sans-serif;
+    font-size: 0.9rem;
+  }
+
+  .factura h2 {
+    color: #8ea9db;
+    text-align: right;
+    font-size: 2.4rem;
+    margin: 0 0 12px;
+  }
+
+  .caja {
+    border: 2px solid #8ea9db;
+    padding: 12px 14px;
+  }
+
+  .caja dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px 18px;
+    margin: 0;
+  }
+
+  .caja dd {
+    margin: 0;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+  }
+
+  .f-cliente {
+    width: min(430px, 100%);
+    margin-left: auto;
+  }
+
+  .f-datos {
+    width: min(280px, 100%);
+    margin: 10px 0 24px;
+  }
+
+  .scroll {
+    overflow-x: auto;
+  }
+
+  .factura table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  .factura th {
+    background: #b4c6e7;
+  }
+
+  .factura th,
+  .factura td {
+    border: 1px solid #8ea9db;
+    padding: 3px 6px;
+    text-align: right;
+    height: 24px;
+  }
+
+  .factura th {
+    text-align: center;
+  }
+
+  .factura td:first-child {
+    text-align: left;
+  }
+
+  .f-medio {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 30px;
+  }
+
+  .factura .f-medio table {
+    width: auto;
+    min-width: 260px;
+  }
+
+  .factura .f-totales th {
+    text-align: right;
+  }
+
+  .f-empresa {
+    min-width: 260px;
+    border: 2px solid #999;
+    padding: 10px 12px;
+    font-weight: bold;
+  }
+
+  .f-acciones {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 18px auto;
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 800px) {
+    .hero {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .hero-actions {
+      justify-content: center;
+    }
+
+    .burger {
+      display: block;
+    }
+
+    .nav-list {
+      display: none;
+      position: absolute;
+      top: 70px;
+      left: 15px;
+      right: 15px;
+      flex-direction: column;
+      background: #0a0a0a;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 14px;
+    }
+
+    .nav-list.open {
+      display: flex;
+    }
+
+    .section {
+      padding: 60px 16px;
+    }
+  }
+
+  /* ============================================================
+     IMPRESIÓN FACTURA
+     ============================================================ */
+  @media print {
+    @page {
+      margin: 10mm;
+    }
+
+    body {
+      background: #fff;
+    }
+
+    body.facturando > *:not(#modalFactura) {
+      display: none !important;
+    }
+
+    .modal {
+      position: static;
+      background: none;
+      padding: 0;
+      overflow: visible;
+    }
+
+    .factura {
+      padding: 0;
+      max-width: none;
+      font-size: 11px;
+    }
+
+    .factura th {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .f-acciones {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="anuncio">⚡ Lanzamiento: lleva 2 latas y obtén un 10% de descuento ⚡</div>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a href="#inicio" class="logo">
+      ⚡ ENERGY BLACK
+      <br>
+      <span style="font-weight:400; font-size:0.8rem; letter-spacing:0.5px;">Patrocinadores no oficiales</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
+    <ul class="nav-list" id="menu">
+      <li class="nav-item"><a href="#productos" class="nav-link">Productos</a></li>
+      <li class="nav-item">
+        <select id="categorias" class="nav-select" aria-label="Categorías">
+          <option value="todos">Categorías</option>
+          <option value="energy">Energy</option>
+          <option value="premium">Premium</option>
+        </select>
+      </li>
+      <li class="nav-item"><a href="#ofertas" class="nav-link">Ofertas</a></li>
+      <li class="nav-item"><a href="#faq" class="nav-link">Preguntas</a></li>
+      <li class="nav-item"><a href="#contacto" class="nav-link">Contacto</a></li>
+      <li class="nav-item"><button class="btn cart-btn" id="openCart" aria-label="Abrir carrito">🛒 <span class="cart-count" id="count">0</span></button></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="inicio">
+  <div class="hero">
+    <div class="hero-video reveal">
+      <video src="lata_energy_black_neon_v3.mp4" autoplay controls loop muted playsinline poster="Gemini_Generated_Image_n0t43dn0t43dn0t4.jfif"></video>
+    </div>
+    <div class="reveal">
+      <h1>Energy ⚡ Black</h1>
+      <p class="lead">Potencia pura en cada sorbo. Diseñada con la dosis exacta de cafeína para activar tu mente, superar tus límites y mantenerte imparable todo el día.</p>
+      <div class="hero-actions">
+        <a href="#productos" class="btn">Comprar ahora</a>
+        <a href="#beneficios" class="btn ghost">Conocer más</a>
+      </div>
+      <p class="fundadores">Diseñada y fundada por <strong>Ovidio Felix</strong> y <strong>Haldair Santiago</strong></p>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div>
+      <span>ENERGY BLACK</span><span>⚡</span><span>POTENCIA PURA</span><span>⚡</span><span>SIN LÍMITES</span><span>⚡</span><span>BLACK DEVIL</span><span>⚡</span><span>PATROCINADORES NO OFICIALES</span>
+      <span>ENERGY BLACK</span><span>⚡</span><span>POTENCIA PURA</span><span>⚡</span><span>SIN LÍMITES</span><span>⚡</span><span>BLACK DEVIL</span><span>⚡</span>
+    </div>
+  </div>
+
+  <section id="beneficios" class="section">
+    <h2 class="reveal">¿Por qué Energy Black?</h2>
+    <p class="sub reveal">Hecha para quienes no se detienen.</p>
+    <div class="beneficios-grid grid">
+      <div class="card reveal"><div class="ico"></div><h3>Enfoque</h3><p>La dosis de cafeína pensada para mantener tu mente activa.</p></div>
+      <div class="card reveal"><div class="ico"></div><h3>Energía constante</h3><p>Acompáñate durante entrenamientos, estudio o trabajo.</p></div>
+      <div class="card reveal"><div class="ico"></div><h3>Mejor bien fría</h3><p>Sabor intenso que se disfruta al máximo helada.</p></div>
+      <div class="card reveal"><div class="ico"></div><h3>Diseño único</h3><p>Una marca creada desde cero con identidad propia.</p></div>
+    </div>
+  </section>
+
+  <section id="productos" class="section">
+    <h2 class="reveal">Nuestros productos y Patrocinadores</h2>
+    <p class="sub reveal">Elige tu sabor, agrégalo al carrito y listo.</p>
+    <div class="filtros" id="filtros">
+      <button class="activo" data-f="todos">Todos</button>
+      <button data-f="energy">Energy</button>
+      <button data-f="premium">Premium</button>
+    </div>
+    <div class="productos-grid grid" id="grid"></div>
+  </section>
+
+  <section id="ofertas" class="section">
+    <div class="oferta reveal">
+      <h2>Oferta de lanzamiento</h2>
+      <p class="reveal">Descuento especial por tiempo limitado en tu primer pedido.</p>
+      <div class="timer" id="timer">
+        <div><b id="d">00</b><span>Días</span></div>
+        <div><b id="h">00</b><span>Horas</span></div>
+        <div><b id="m">00</b><span>Min</span></div>
+        <div><b id="s">00</b><span>Seg</span></div>
+      </div>
+      <a href="#productos" class="btn">Aprovechar oferta</a>
+    </div>
+  </section>
+
+  <section id="faq" class="section">
+    <h2 class="reveal">Preguntas frecuentes</h2>
+    <p class="sub reveal">Lo que más nos preguntan.</p>
+    <div class="reveal">
+      <details><summary>¿Cuánta cafeína tiene?</summary><p>Edita aquí la cantidad exacta por lata según tu etiqueta.</p></details>
+      <details><summary>¿Hacen envíos?</summary><p>Indica aquí tus zonas de entrega, costos y tiempos.</p></details>
+      <details><summary>¿Cómo puedo pagar?</summary><p>En efectivo.</p></details>
+      <details><summary>¿Quién puede consumirla?</summary><p>Recomendada para adultos. No apta para menores, embarazadas ni personas sensibles a la cafeína.</p></details>
+    </div>
+  </section>
+
+  <section class="news section">
+    <h2 class="reveal">Únete a la comunidad</h2>
+    <p class="sub reveal">Recibe lanzamientos y descuentos antes que nadie.</p>
+    <form id="newsForm" class="reveal">
+      <input type="email" id="email" placeholder="tu@correo.com" required aria-label="Correo electrónico">
+      <button class="btn" type="submit">Suscribirme</button>
+    </form>
+    <div class="msg" id="newsMsg" role="status"></div>
+  </section>
+</main>
+
+<footer id="contacto">
+  <div class="footer-grid">
+    <div>
+      <h4>⚡ Energy Black</h4>
+      <p>Potencia pura en cada sorbo.</p>
+      <div class="redes">
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="X / Twitter">🐦</a>
+        <a href="#" aria-label="YouTube">📺</a>
+      </div>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <p><strong>Email:</strong> contacto@energyblack.com</p>
+      <p><strong>Teléfono:</strong> +1 234 567 890</p>
+      <p><strong>Dirección:</strong> Av. Principal 123, Ciudad</p>
+    </div>
+    <div>
+      <h4>Enlaces</h4>
+      <p><a href="#productos">Productos</a></p>
+      <p><a href="#ofertas">Ofertas</a></p>
+      <p><a href="#faq">Preguntas frecuentes</a></p>
+    </div>
+  </div>
+  <div class="copy">&copy; 2026 Energy Black. Todos los derechos reservados. · Consumir con moderación.</div>
+</footer>
+
+<!-- Carrito -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito de compras">
+  <div class="drawer-head">
+    <h3>Tu carrito</h3>
+    <button id="closeCart" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div id="items"></div>
+    <form id="pago" hidden>
+      <h3>Datos para el pago</h3>
+      <label>Últimos 4 dígitos de tu cédula (tu ID)
+        <input id="codigo" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="0000" required autocomplete="off">
+      </label>
+      <div id="codigoMsg" role="status"></div>
+      <label>Nombre completo <input id="nombre" required maxlength="60" autocomplete="off"></label>
+      <label>Pago en efectivo: ¿con cuánto pagas? ($)
+        <input id="efectivo" inputmode="decimal" maxlength="9" placeholder="0.00" required autocomplete="off">
+      </label>
+      <div id="cambioMsg" role="status"></div>
+      <div class="resumen" id="resumen"></div>
+      <button class="btn" type="submit" id="btnPagar" disabled>Pagar</button>
+    </form>
+  </div>
+  <div class="total"><span id="totalTxt">Subtotal</span><span id="total">$0.00</span></div>
+  <button class="btn" id="checkout">Continuar al pago</button>
+</aside>
+
+<a class="wa" href="https://wa.me/1234567890" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<div class="toast" id="toast"></div>
+
+<!-- Factura -->
+<div class="modal" id="modalFactura" role="dialog" aria-modal="true" aria-label="Factura" hidden>
+  <div class="factura" id="factura"></div>
+  <div class="f-acciones">
+    <button class="btn" id="imprimir">Imprimir / Guardar PDF</button>
+    <button class="btn" id="enviarWa">Enviar por WhatsApp</button>
+    <button class="btn" id="cerrarFactura">Cerrar</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   1. CONFIGURACIÓN
+   ============================================================ */
+const WHATSAPP = "1234567890";
+const FECHA_OFERTA = (() => {
+  const f = new Date();
+  f.setDate(f.getDate() + 7);
+  return f;
+})();
+
+const PRODUCTOS = [
+  {id:1, nombre:"Energy Black", precio:0.75, img:"Gemini_Generated_Image_n0t43dn0t43dn0t4.jfif", cat:"energy",  desc:"La original. Intensidad pura.", badge:"Nuevo"},
+  {id:2, nombre:"Black Devil",  precio:1.00, img:"Gemini_Generated_Image_5z4s185z4s185z4s-Photoroom.png", cat:"premium", desc:"Edición premium, más potencia.", badge:"Mas Vendido"},
+  {id:3, nombre:"Monster Punch",  precio:1.00, img:"Eliminar Fondo Negro (1)-Photoroom.png", cat:"premium", desc:"Edición premium, más potencia.", badge:"Nuevo"},
+  {id:4, nombre:"Monster Zero Ultra",  precio:1.00, img:"Eliminar Fondo Negro.png", cat:"premium", desc:"Edición premium, más potencia.", badge:"Nuevo"},
+  {id:5, nombre:"Monster Mango",  precio:1.00, img:"Eliminar Fondo Negro (2)-Photoroom.png", cat:"premium", desc:"Edición premium, más potencia.", badge:"Nuevo"},
+  {id:6, nombre:"Raptor",  precio:1.00, img:"Eliminar Fondo Negro (3)-Photoroom.png", cat:"premium", desc:"Edición premium, más potencia.", badge:"Nuevo"},
+  {id:7, nombre:"Raptor Mora",  precio:1.00, img:"Eliminar Fondo Negro (4)-Photoroom.png", cat:"premium", desc:"Edición premium, más potencia.", badge:"Nuevo"},
+  {id:8, nombre:"Monster Absolut Zero",  precio:1.00, img:"Eliminar Fondo Negro-Photoroom (1).png", cat:"premium", desc:"Edición premium, más potencia.", badge:"Nuevo"},
+  {id:9, nombre:"Brasa Nocturna",  precio:1.00, img:"Eliminar Fondo Negro (5)-Photoroom.png", cat:"premium", desc:"Edición premium, más potencia.", badge:"Nuevo"},
+  {id:10, nombre:"Rayo Istmeño",  precio:1.00, img:"Eliminar Fondo Negro (6)-Photoroom.png", cat:"premium", desc:"Edición premium, más potencia.", badge:"Nuevo"}
+];
+
+const EMPRESA = {
+  nombre: "Energy Black",
+  ruc: "(por completar)",
+  direccion: "Av. Principal 123",
+  ciudad: "Ciudad"
+};
+
+const IMPUESTO = 7;
+const PROMO_LATAS = 2;
+const PROMO_DESCUENTO = 10;
+
+/* ============================================================
+   2. UTILIDADES
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const money = n => "$" + n.toFixed(2);
+const num = c => (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const usd = c => "$" + num(c);
+const esc = t => String(t).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+
+let tt;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(tt);
+  tt = setTimeout(() => t.classList.remove("on"), 1800);
+}
+
+/* ============================================================
+   3. ESTADO
+   ============================================================ */
+let carrito = JSON.parse(localStorage.getItem("eb_cart") || "[]");
+let CLIENTES = {
+  codigos: Array.from({ length: 5000 }, (_, i) => String(i).padStart(4, "0"))
+};
+let pagoAbierto = false;
+let ultimaFactura = null;
+
+/* ============================================================
+   4. PRODUCTOS (renderizado y filtros)
+   ============================================================ */
+function pintarProductos(filtro = "todos") {
+  const lista = PRODUCTOS.filter(p => filtro === "todos" || p.cat === filtro);
+  $("#grid").innerHTML = lista.map(p => `
+    <article class="product-card reveal visible">
+      <span class="badge">${p.badge}</span>
+      <img src="${p.img}" alt="${p.nombre}" loading="lazy" onerror="this.style.opacity=.2">
+      <h3>${p.nombre}</h3>
+      <p class="desc">${p.desc}</p>
+      <span class="precio">${money(p.precio)}</span>
+      <button class="btn" data-add="${p.id}">Agregar al carrito</button>
+    </article>
+  `).join("");
+}
+
+function aplicarFiltro(f) {
+  document.querySelectorAll("#filtros button").forEach(b =>
+    b.classList.toggle("activo", b.dataset.f === f)
+  );
+  $("#categorias").value = f;
+  pintarProductos(f);
+}
+
+$("#filtros").addEventListener("click", e => {
+  if (e.target.dataset.f) aplicarFiltro(e.target.dataset.f);
+});
+
+$("#categorias").addEventListener("change", e => {
+  aplicarFiltro(e.target.value);
+  location.hash = "#productos";
+});
+
+pintarProductos();
+
+/* ============================================================
+   5. CARRITO
+   ============================================================ */
+function guardar() {
+  localStorage.setItem("eb_cart", JSON.stringify(carrito));
+  pintarCarrito();
+}
+
+function pintarCarrito() {
+  const cant = carrito.reduce((a, i) => a + i.q, 0);
+  $("#count").textContent = cant;
+
+  const total = carrito.reduce((a, i) => a + i.q * i.precio, 0);
+  $("#total").textContent = money(total);
+
+  $("#items").innerHTML = carrito.length
+    ? carrito.map(i => `
+      <div class="item">
+        <div><strong>${i.nombre}</strong><br><small>${money(i.precio)} c/u</small></div>
+        <div class="qty">
+          <button data-menos="${i.id}" aria-label="Quitar uno">−</button>${i.q}
+          <button data-mas="${i.id}" aria-label="Agregar uno">+</button>
+        </div>
+        <button class="rm" data-del="${i.id}" aria-label="Eliminar">🗑</button>
+      </div>
+    `).join("")
+    : '<p class="vacio">Tu carrito está vacío 🖤</p>';
+
+  actualizarPago();
+}
+
+function agregar(id) {
+  const p = PRODUCTOS.find(x => x.id === id);
+  const ex = carrito.find(x => x.id === id);
+  ex ? ex.q++ : carrito.push({ id: p.id, nombre: p.nombre, precio: p.precio, q: 1 });
+  guardar();
+  toast(p.nombre + " agregado ✔");
+}
+
+document.addEventListener("click", e => {
+  const t = e.target;
+
+  if (t.dataset.add) {
+    agregar(+t.dataset.add);
+  }
+
+  if (t.dataset.mas) {
+    carrito.find(x => x.id == t.dataset.mas).q++;
+    guardar();
+  }
+
+  if (t.dataset.menos) {
+    const i = carrito.find(x => x.id == t.dataset.menos);
+    i.q--;
+    if (i.q <= 0) carrito = carrito.filter(x => x !== i);
+    guardar();
+  }
+
+  if (t.dataset.del) {
+    carrito = carrito.filter(x => x.id != t.dataset.del);
+    guardar();
+  }
+});
+
+const abrir = v => {
+  $("#drawer").classList.toggle("on", v);
+  $("#overlay").classList.toggle("on", v);
+};
+
+$("#openCart").onclick = () => abrir(true);
+$("#closeCart").onclick = $("#overlay").onclick = () => abrir(false);
+
+/* ============================================================
+   6. PAGO Y VALIDACIÓN
+   ============================================================ */
+const form = $("#pago");
+
+function calcular() {
+  const latas = carrito.reduce((a, i) => a + i.q, 0);
+  const desc = latas >= PROMO_LATAS ? PROMO_DESCUENTO : 0;
+
+  const lineas = carrito.map(i => {
+    const unidad = Math.round(i.precio * 100);
+    const base = Math.round(unidad * i.q * (100 - desc) / 100);
+    const iva = Math.round(base * IMPUESTO / 100);
+    return { nombre: i.nombre, q: i.q, unidad, desc, base, iva, total: base + iva };
+  });
+
+  const suma = k => lineas.reduce((a, l) => a + l[k], 0);
+
+  return {
+    lineas,
+    desc,
+    bruto: lineas.reduce((a, l) => a + l.unidad * l.q, 0),
+    base: suma("base"),
+    iva: suma("iva"),
+    total: suma("total")
+  };
+}
+
+function actualizarPago() {
+  if (!carrito.length) pagoAbierto = false;
+
+  form.hidden = !pagoAbierto;
+  $("#checkout").hidden = pagoAbierto;
+
+  const c = calcular();
+  $("#totalTxt").textContent = pagoAbierto ? "Total a pagar" : "Subtotal";
+
+  if (pagoAbierto) {
+    $("#total").textContent = usd(c.total);
+  }
+
+  $("#resumen").innerHTML = `
+    <div><span>Subtotal</span><span>${usd(c.bruto)}</span></div>
+    <div><span>Descuento (${c.desc}%)</span><span>−${usd(c.bruto - c.base)}</span></div>
+    <div><span>IVA (${IMPUESTO}%)</span><span>${usd(c.iva)}</span></div>
+  `;
+
+  $("#btnPagar").textContent = "Pagar " + usd(c.total);
+  validar();
+}
+
+function efectivoCent() {
+  const v = $("#efectivo").value.trim();
+  return /^\d+([.,]\d{1,2})?$/.test(v)
+    ? Math.round(parseFloat(v.replace(",", ".")) * 100)
+    : 0;
+}
+
+function codigoValido(v) {
+  return CLIENTES.codigos.includes(v);
+}
+
+function validar() {
+  const total = calcular().total;
+  const pagado = efectivoCent();
+  const msg = $("#cambioMsg");
+
+  if (!$("#efectivo").value.trim()) {
+    msg.textContent = "";
+  } else if (!pagado) {
+    msg.textContent = "Escribe solo el número, por ejemplo 5 o 5.50";
+  } else if (pagado < total) {
+    msg.textContent = "Faltan " + usd(total - pagado);
+  } else {
+    msg.textContent = "Tu cambio: " + usd(pagado - total);
+  }
+
+  $("#btnPagar").disabled = !(
+    carrito.length &&
+    codigoValido($("#codigo").value) &&
+    $("#nombre").value.trim() &&
+    pagado >= total
+  );
+}
+
+function buscarCodigo() {
+  const v = $("#codigo").value;
+  const msg = $("#codigoMsg");
+
+  if (v.length < 4) {
+    msg.textContent = "";
+  } else if (codigoValido(v)) {
+    msg.textContent = "✔ ID reconocido: " + v;
+  } else {
+    msg.textContent = "ID no reconocido (solo del 0000 al 4999).";
+  }
+
+  validar();
+}
+
+$("#codigo").addEventListener("input", e => {
+  e.target.value = e.target.value.replace(/\D/g, "");
+  buscarCodigo();
+});
+
+form.addEventListener("input", validar);
+form.addEventListener("change", validar);
+
+/* ============================================================
+   7. CHECKOUT Y FACTURA
+   ============================================================ */
+$("#checkout").onclick = () => {
+  if (!carrito.length) return toast("Agrega algo primero");
+  pagoAbierto = true;
+  actualizarPago();
+  form.scrollIntoView({ behavior: "smooth", block: "start" });
+};
+
+function siguienteNumero() {
+  const n = (+localStorage.getItem("eb_factura") || 0) + 1;
+  localStorage.setItem("eb_factura", n);
+  return "F" + String(n).padStart(4, "0");
+}
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  validar();
+  if ($("#btnPagar").disabled) return;
+
+  const val = id => $("#" + id).value.trim();
+  const f = {
+    ...calcular(),
+    numero: siguienteNumero(),
+    fecha: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit", year: "numeric" }),
+    codigo: val("codigo"),
+    nombre: val("nombre"),
+    efectivo: efectivoCent()
+  };
+
+  f.cambio = f.efectivo - f.total;
+  pintarFactura(f);
+
+  ultimaFactura = f;
+  carrito = [];
+  pagoAbierto = false;
+  form.reset();
+  $("#codigoMsg").textContent = "";
+
+  guardar();
+  abrir(false);
+
+  $("#modalFactura").hidden = false;
+  document.body.classList.add("facturando");
+  $("#modalFactura").scrollTop = 0;
+});
+
+function pintarFactura(f) {
+  const dl = filas => "<dl>" + filas.map(([k, v]) => `<dt>${k}:</dt><dd>${esc(v)}</dd>`).join("") + "</dl>";
+
+  const filas = f.lineas.map(l => `
+    <tr>
+      <td>${esc(l.nombre)}</td>
+      <td>${l.q}</td>
+      <td>${num(l.unidad)}</td>
+      <td>${l.desc ? l.desc + "%" : ""}</td>
+      <td>${num(l.base)}</td>
+      <td>${IMPUESTO}%</td>
+      <td>${num(l.iva)}</td>
+      <td>${num(l.total)}</td>
+    </tr>
+  `);
+
+  while (filas.length < 8) {
+    filas.push("<tr>" + "<td></td>".repeat(8) + "</tr>");
+  }
+
+  $("#factura").innerHTML = `
+    <h2>FACTURA</h2>
+    <div class="caja f-cliente">${dl([["Nombre", f.nombre], ["ID (cédula)", "*****-" + f.codigo]])}</div>
+    <div class="caja f-datos">${dl([["Factura", f.numero], ["Fecha", f.fecha]])}</div>
+    <div class="scroll">
+      <table>
+        <tr>
+          <th>Artículo</th>
+          <th>Cantidad</th>
+          <th>Precio unidad</th>
+          <th>Descuento</th>
+          <th>Importe sin IVA</th>
+          <th>Tipo IVA</th>
+          <th>Precio IVA</th>
+          <th>Total</th>
+        </tr>
+        ${filas.join("")}
+      </table>
+    </div>
+    <div class="f-medio">
+      <table>
+        <tr><td>Forma de pago:</td><td><b>Efectivo</b></td></tr>
+        <tr><td>Recibido:</td><td><b>${usd(f.efectivo)}</b></td></tr>
+        <tr><td>Cambio:</td><td><b>${usd(f.cambio)}</b></td></tr>
+      </table>
+      <table class="f-totales">
+        <tr><th>Base Imponible:</th><td><b>${usd(f.base)}</b></td></tr>
+        <tr><th>Importe IVA:</th><td><b>${usd(f.iva)}</b></td></tr>
+        <tr><th>Total Factura:</th><td><b>${usd(f.total)}</b></td></tr>
+      </table>
+    </div>
+    <div class="f-medio">
+      <div class="f-empresa">${esc(EMPRESA.nombre)}<br>RUC: ${esc(EMPRESA.ruc)}<br>${esc(EMPRESA.direccion)}<br>${esc(EMPRESA.ciudad)}</div>
+      <table>
+        <tr><th>Tipo IVA</th><th>Bases</th><th>Cuota</th></tr>
+        <tr><td>${IMPUESTO}%</td><td>${num(f.base)}</td><td>${num(f.iva)}</td></tr>
+      </table>
+    </div>
+  `;
+}
+
+const cerrarFactura = () => {
+  $("#modalFactura").hidden = true;
+  document.body.classList.remove("facturando");
+};
+
+$("#cerrarFactura").onclick = cerrarFactura;
+$("#imprimir").onclick = () => window.print();
+
+$("#enviarWa").onclick = () => {
+  const f = ultimaFactura;
+  const texto = [
+    `Pedido ${EMPRESA.nombre} - Factura ${f.numero}`,
+    `Cliente: ${f.nombre} (ID ${f.codigo})`,
+    ...f.lineas.map(l => `• ${l.q} x ${l.nombre} (${usd(l.total)})`),
+    `Total: ${usd(f.total)}`,
+    `Pago: efectivo ${usd(f.efectivo)} · Cambio ${usd(f.cambio)}`
+  ].join("\n");
+
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`, "_blank");
+};
+
+/* Inicializar carrito */
+pintarCarrito();
+
+/* ============================================================
+   8. CLIENTES (carga externa)
+   ============================================================ */
+fetch("clientes.json")
+  .then(r => (r.ok ? r.json() : Promise.reject()))
+  .then(d => {
+    CLIENTES = d;
+    buscarCodigo();
+  })
+  .catch(() => {});
+
+/* ============================================================
+   9. MENÚ MÓVIL
+   ============================================================ */
+$("#burger").onclick = () => $("#menu").classList.toggle("open");
+
+$("#menu").addEventListener("click", e => {
+  if (e.target.tagName === "A") {
+    $("#menu").classList.remove("open");
+  }
+});
+
+/* ============================================================
+   10. CUENTA REGRESIVA
+   ============================================================ */
+function tick() {
+  let diff = Math.max(0, FECHA_OFERTA - new Date());
+  const p = n => String(n).padStart(2, "0");
+
+  $("#d").textContent = p(Math.floor(diff / 864e5));
+  $("#h").textContent = p(Math.floor(diff / 36e5) % 24);
+  $("#m").textContent = p(Math.floor(diff / 6e4) % 60);
+  $("#s").textContent = p(Math.floor(diff / 1e3) % 60);
+}
+
+tick();
+setInterval(tick, 1000);
+
+/* ============================================================
+   11. NEWSLETTER
+   ============================================================ */
+$("#newsForm").addEventListener("submit", e => {
+  e.preventDefault();
+  $("#newsMsg").textContent = "¡Listo! Te avisaremos de las novedades 🖤";
+  e.target.reset();
+});
+
+/* ============================================================
+   12. ANIMACIÓN AL HACER SCROLL
+   ============================================================ */
+const io = new IntersectionObserver(
+  es => es.forEach(x => {
+    if (x.isIntersecting) {
+      x.target.classList.add("visible");
+      io.unobserve(x.target);
+    }
+  }),
+  { threshold: 0.15 }
+);
+
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
